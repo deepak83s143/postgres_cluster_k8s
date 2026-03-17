@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: skylus-pg-rw
+  namespace: default
+spec:
+  type: NodePort
+  selector:
+    cnpg.io/cluster: skylus-pg
+    cnpg.io/role: primary
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+      nodePort: 30442

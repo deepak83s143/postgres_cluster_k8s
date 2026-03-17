@@ -1,0 +1,42 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: skylus-pg
+  namespace: default
+
+spec:
+  instances: 3
+
+  imageName: ghcr.io/cloudnative-pg/postgresql:16
+
+  storage:
+    storageClass: microk8s-hostpath
+    size: 20Gi
+
+  superuserSecret:
+    name: pg-superuser
+
+  bootstrap:
+    initdb:
+      database: auth
+      owner: deepak
+      secret:
+        name: app-secret
+      dataChecksums: true
+
+  minSyncReplicas: 1
+  maxSyncReplicas: 1
+
+  postgresql:
+    parameters:
+      max_connections: "300"
+      shared_buffers: "512MB"
+      effective_cache_size: "2GB"
+      maintenance_work_mem: "256MB"
+      wal_keep_size: "1GB"
+      checkpoint_completion_target: "0.9"
+
+  affinity:
+    enablePodAntiAffinity: true
+
+  logLevel: info
